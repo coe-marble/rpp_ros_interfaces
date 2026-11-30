@@ -9,6 +9,7 @@ uint8 STAGE_SET_GOAL=1
 uint8 STAGE_SAMPLE=2
 uint8 STAGE_COMPUTE=3
 uint8 STAGE_MAP=4
+uint8 STAGE_WRITE=5
 
 builtin_interfaces/Time stamp
 uint8 state
