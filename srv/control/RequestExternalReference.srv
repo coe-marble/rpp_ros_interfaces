@@ -1,4 +1,4 @@
-# Claim one complete reference-generator interface from ControlLayout.goals.
+# Claim one complete goal interface advertised in ScriptGraph.ports.
 # Ownership persists until release or replacement of that generator instance.
 string interface_name
 string identity # for introspection only; matching identities do not share tokens

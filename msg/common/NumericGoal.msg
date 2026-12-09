@@ -1,6 +1,6 @@
 # ROS submission time. Deadlines use the same ROS clock, expressed as unsigned nanoseconds.
 builtin_interfaces/Time stamp
-# Reference-generator instance name advertised in ControlLayout.goals.
+# Name of a goal interface advertised in ScriptGraph.ports.
 string interface_name
 # Token returned by RequestExternalReference for this interface.
 string identity_token
