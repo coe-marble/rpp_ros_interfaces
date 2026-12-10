@@ -5,5 +5,5 @@ string to_port
 # Component whose interior contains this binding. Empty for bindings in the script itself.
 string scope_component
 
-# Optional field mappings. An empty list describes a port-level binding only.
+# Optional numeric field mappings. Capability bindings use an empty list.
 rpp_ros_interfaces/PortFieldMapping[] fields

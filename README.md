@@ -33,6 +33,10 @@ and `ScriptComponent.ports` contains component ports. ROS boundary ports
 advertise the fully qualified topic and message type. For `NumericSample`
 streams, the topic and port name identify the values. A controller reference
 with a prediction horizon additionally reports its sample offsets.
+Capability ports declare an `interface_type` and may include an
+`interface_variant`, such as `2D` for `rpp_interfaces::CostmapReader`.
+They omit the numeric fields and use port-level bindings. The graph exports
+the binding metadata while the capability transports its own values.
 
 `ScriptGraph.components` describes the component hierarchy. Each entry has a
 source-local `id`, a `parent_id` that is empty for a direct child of the script,

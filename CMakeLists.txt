@@ -29,5 +29,24 @@ endforeach()
 
 rosidl_generate_interfaces(${PROJECT_NAME} ${interface_files}
   DEPENDENCIES action_msgs builtin_interfaces geometry_msgs nav_msgs std_msgs)
+
+# Reduce optimizer work on generated serialization and Python conversion code.
+# Keep the compile options private so downstream targets use their own build profile.
+foreach(suffix IN ITEMS
+    rosidl_typesupport_c
+    rosidl_typesupport_cpp
+    rosidl_typesupport_fastrtps_c
+    rosidl_typesupport_fastrtps_cpp
+    rosidl_typesupport_introspection_c
+    rosidl_typesupport_introspection_cpp
+    rosidl_generator_py)
+  set(target "${PROJECT_NAME}__${suffix}")
+  if(TARGET "${target}")
+    target_compile_options("${target}" PRIVATE
+      "$<$<AND:$<CONFIG:Release>,$<COMPILE_LANG_AND_ID:C,GNU,Clang,AppleClang>>:-O1>"
+      "$<$<AND:$<CONFIG:Release>,$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-O1>")
+  endif()
+endforeach()
+
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

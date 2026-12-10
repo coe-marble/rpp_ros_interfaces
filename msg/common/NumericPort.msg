@@ -14,6 +14,11 @@ uint8 direction
 # Optional display metadata.
 string role
 
+# Cap'n Proto interface and optional variant for a capability port.
+# Both are empty on numeric ports. Capability ports have an empty layout.
+string interface_type
+string interface_variant
+
 # Empty (value_count = 0, fields = []) for ports with no numeric layout.
 rpp_ros_interfaces/NumericLayout layout
 
